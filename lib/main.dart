@@ -18,10 +18,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: '/login',
       routes: {
-        '/login': (context) => const LoginHome(),
-        '/history_list': (context) => const StoryHome(),
-        '/create_history': (context) => const CreateStoryHome(),
-        '/detail_history': (context) => const MyAppDetails(),
+        '/login': (context) => const LoginScreen(),
+        '/history_list': (context) => const FeedScreen(),
+        '/create_history': (context) => const CreateStoryScreen(),
+        '/detail_history': (context) => const StoryDetailsScreen(),
       },
     );
   }

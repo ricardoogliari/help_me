@@ -5,37 +5,6 @@ const kPrimary = Color(0xFF2BEECD);
 const kBgLight = Color(0xFFF6F8F8);
 const kBgDark = Color(0xFF10221F);
 
-// ─── App Root ──────────────────────────────────────────────────────────────
-class StoryHome extends StatelessWidget {
-  const StoryHome({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Feed de Histórias',
-      debugShowCheckedModeBanner: false,
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: const FeedScreen(),
-    );
-  }
-
-  ThemeData _buildTheme(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
-    return ThemeData(
-      brightness: brightness,
-      scaffoldBackgroundColor: isDark ? kBgDark : kBgLight,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: kPrimary,
-        brightness: brightness,
-      ),
-      fontFamily: 'Roboto',
-      useMaterial3: true,
-    );
-  }
-}
-
 // ─── Data Models ───────────────────────────────────────────────────────────
 class StoryData {
   final String category;
