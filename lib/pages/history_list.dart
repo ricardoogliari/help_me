@@ -5,37 +5,6 @@ const kPrimary = Color(0xFF2BEECD);
 const kBgLight = Color(0xFFF6F8F8);
 const kBgDark = Color(0xFF10221F);
 
-// ─── App Root ──────────────────────────────────────────────────────────────
-class StoryHome extends StatelessWidget {
-  const StoryHome({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Feed de Histórias',
-      debugShowCheckedModeBanner: false,
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: const FeedScreen(),
-    );
-  }
-
-  ThemeData _buildTheme(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
-    return ThemeData(
-      brightness: brightness,
-      scaffoldBackgroundColor: isDark ? kBgDark : kBgLight,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: kPrimary,
-        brightness: brightness,
-      ),
-      fontFamily: 'Roboto',
-      useMaterial3: true,
-    );
-  }
-}
-
 // ─── Data Models ───────────────────────────────────────────────────────────
 class StoryData {
   final String category;
@@ -129,9 +98,14 @@ class _FeedScreenState extends State<FeedScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
                   itemCount: _stories.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 20),
-                  itemBuilder: (context, index) => _StoryCard(
-                    story: _stories[index],
-                    isDark: isDark,
+                  itemBuilder: (context, index) => GestureDetector(
+                    onTap: () {
+                      Navigator.pushNamed(context, '/detail_history');
+                    },
+                    child: _StoryCard(
+                      story: _stories[index],
+                      isDark: isDark,
+                    ),
                   ),
                 ),
               ),
@@ -148,6 +122,16 @@ class _FeedScreenState extends State<FeedScreen> {
             ),
           ),
         ],
+      ),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 80.0),
+        child: FloatingActionButton(
+          onPressed: () {
+            Navigator.pushNamed(context, '/create_history');
+          },
+          backgroundColor: kPrimary,
+          child: const Icon(Icons.add, color: kBgDark),
+        ),
       ),
     );
   }

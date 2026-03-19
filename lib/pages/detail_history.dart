@@ -1,37 +1,5 @@
 import 'package:flutter/material.dart';
 
-// ─── App Root ──────────────────────────────────────────────────────────────
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Doações',
-      debugShowCheckedModeBanner: false,
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: const StoryDetailsScreen(),
-    );
-  }
-
-  ThemeData _buildTheme(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
-    return ThemeData(
-      brightness: brightness,
-      scaffoldBackgroundColor:
-      isDark ? const Color(0xFF10221F) : const Color(0xFFF6F8F8),
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF2BEECD),
-        brightness: brightness,
-      ),
-      fontFamily: 'Roboto',
-      useMaterial3: true,
-    );
-  }
-}
-
 // ─── Constants ─────────────────────────────────────────────────────────────
 const kPrimary = Color(0xFF2BEECD);
 const kBgLight = Color(0xFFF6F8F8);

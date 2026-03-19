@@ -5,37 +5,6 @@ const kPrimary = Color(0xFF2BEECD);
 const kBgLight = Color(0xFFF6F8F8);
 const kBgDark = Color(0xFF10221F);
 
-// ─── App Root ──────────────────────────────────────────────────────────────
-class LoginHome extends StatelessWidget {
-  const LoginHome({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Login',
-      debugShowCheckedModeBanner: false,
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: const LoginScreen(),
-    );
-  }
-
-  ThemeData _buildTheme(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
-    return ThemeData(
-      brightness: brightness,
-      scaffoldBackgroundColor: isDark ? kBgDark : kBgLight,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: kPrimary,
-        brightness: brightness,
-      ),
-      fontFamily: 'Roboto',
-      useMaterial3: true,
-    );
-  }
-}
-
 // ─── Login Screen ──────────────────────────────────────────────────────────
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -275,7 +244,9 @@ class _GoogleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return _SocialButtonBase(
-      onTap: () {},
+      onTap: () {
+        Navigator.pushReplacementNamed(context, '/history_list');
+      },
       backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
       borderColor: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
       child: Row(
@@ -371,7 +342,9 @@ class _AppleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return _SocialButtonBase(
-      onTap: () {},
+      onTap: () {
+        Navigator.pushReplacementNamed(context, '/history_list');
+      },
       backgroundColor: isDark ? Colors.white : const Color(0xFF0F172A),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -401,7 +374,9 @@ class _FacebookButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SocialButtonBase(
-      onTap: () {},
+      onTap: () {
+        Navigator.pushReplacementNamed(context, '/history_list');
+      },
       backgroundColor: const Color(0xFF1877F2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -565,7 +540,9 @@ class _EmailSection extends StatelessWidget {
           color: kPrimary.withOpacity(isDark ? 0.2 : 0.1),
           borderRadius: BorderRadius.circular(14),
           child: InkWell(
-            onTap: () {},
+            onTap: () {
+              Navigator.pushReplacementNamed(context, '/history_list');
+            },
             borderRadius: BorderRadius.circular(14),
             child: Container(
               height: 56,

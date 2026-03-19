@@ -5,37 +5,6 @@ const kPrimary = Color(0xFF2BEECD);
 const kBgLight = Color(0xFFF6F8F8);
 const kBgDark = Color(0xFF10221F);
 
-// ─── App Root ──────────────────────────────────────────────────────────────
-class CreateStoryHome extends StatelessWidget {
-  const CreateStoryHome({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Criar Nova História',
-      debugShowCheckedModeBanner: false,
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: const CreateStoryScreen(),
-    );
-  }
-
-  ThemeData _buildTheme(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
-    return ThemeData(
-      brightness: brightness,
-      scaffoldBackgroundColor: isDark ? kBgDark : kBgLight,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: kPrimary,
-        brightness: brightness,
-      ),
-      fontFamily: 'Roboto',
-      useMaterial3: true,
-    );
-  }
-}
-
 // ─── Category Data ─────────────────────────────────────────────────────────
 class _CategoryItem {
   final IconData icon;
