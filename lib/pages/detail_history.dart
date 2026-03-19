@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 // ─── App Root ──────────────────────────────────────────────────────────────
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyAppDetails extends StatelessWidget {
+  const MyAppDetails({super.key});
 
   @override
   Widget build(BuildContext context) {

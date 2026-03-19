@@ -129,9 +129,14 @@ class _FeedScreenState extends State<FeedScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
                   itemCount: _stories.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 20),
-                  itemBuilder: (context, index) => _StoryCard(
-                    story: _stories[index],
-                    isDark: isDark,
+                  itemBuilder: (context, index) => GestureDetector(
+                    onTap: () {
+                      Navigator.pushNamed(context, '/detail_history');
+                    },
+                    child: _StoryCard(
+                      story: _stories[index],
+                      isDark: isDark,
+                    ),
                   ),
                 ),
               ),
@@ -148,6 +153,16 @@ class _FeedScreenState extends State<FeedScreen> {
             ),
           ),
         ],
+      ),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 80.0),
+        child: FloatingActionButton(
+          onPressed: () {
+            Navigator.pushNamed(context, '/create_history');
+          },
+          backgroundColor: kPrimary,
+          child: const Icon(Icons.add, color: kBgDark),
+        ),
       ),
     );
   }
