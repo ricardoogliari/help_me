@@ -42,12 +42,7 @@ class LoginScreen extends StatelessWidget {
                       const SizedBox(height: 32),
 
                       // Social buttons
-                      _SocialButtons(),
-
-                      const SizedBox(height: 24),
-
-                      // Divider + email button
-                      _EmailSection(isDark: isDark),
+                      _FacebookButton(),
 
                       const SizedBox(height: 32),
 
@@ -223,151 +218,6 @@ class _HeaderText extends StatelessWidget {
 }
 
 // ─── Social Buttons ────────────────────────────────────────────────────────
-class _SocialButtons extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _GoogleButton(),
-        const SizedBox(height: 12),
-        _AppleButton(),
-        const SizedBox(height: 12),
-        _FacebookButton(),
-      ],
-    );
-  }
-}
-
-// Google
-class _GoogleButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return _SocialButtonBase(
-      onTap: () {
-        Navigator.pushReplacementNamed(context, '/history_list');
-      },
-      backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
-      borderColor: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _GoogleLogo(),
-          const SizedBox(width: 12),
-          Text(
-            'Continue with Google',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF374151),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _GoogleLogo extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 20,
-      height: 20,
-      child: CustomPaint(painter: _GoogleLogoPainter()),
-    );
-  }
-}
-
-class _GoogleLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paths = [
-      (
-      'M${size.width} ${size.height * 0.51}c0-${size.height * 0.033}-${size.width * 0.003}-${size.height * 0.065}-${size.width * 0.009}-${size.height * 0.094}H${size.width * 0.5}v${size.height * 0.178}h${size.width * 0.247}c-${size.width * 0.011} ${size.height * 0.057}-${size.width * 0.043} ${size.height * 0.106}-${size.width * 0.092} ${size.height * 0.138}v${size.height * 0.116}h${size.width * 0.149}c${size.width * 0.087}-${size.height * 0.08} ${size.width * 0.137}-${size.height * 0.198} ${size.width * 0.137}-${size.height * 0.338}z',
-      const Color(0xFF4285F4)
-      ),
-      (
-      'M${size.width * 0.5} ${size.height}c${size.width * 0.124} 0 ${size.width * 0.228}-${size.height * 0.041} ${size.width * 0.304}-${size.height * 0.111}l-${size.width * 0.149}-${size.height * 0.116}c-${size.width * 0.041} ${size.height * 0.028}-${size.width * 0.093} ${size.height * 0.044}-${size.width * 0.155} ${size.height * 0.044}-${size.width * 0.119} 0-${size.width * 0.220}-${size.height * 0.081}-${size.width * 0.257}-${size.height * 0.189}H${size.width * 0.091}v${size.height * 0.119}C${size.width * 0.166} ${size.height * 0.855} ${size.width * 0.321} ${size.height} ${size.width * 0.5} ${size.height}z',
-      const Color(0xFF34A853)
-      ),
-      (
-      'M${size.width * 0.243} ${size.height * 0.588}c-${size.width * 0.009}-${size.height * 0.028}-${size.width * 0.015}-${size.height * 0.057}-${size.width * 0.015}-${size.height * 0.088}s${size.width * 0.006}-${size.height * 0.060} ${size.width * 0.015}-${size.height * 0.088}V${size.height * 0.295}H${size.width * 0.091}C${size.width * 0.06} ${size.height * 0.356} ${size.width * 0.042} ${size.height * 0.426} ${size.width * 0.042} ${size.height * 0.5}s${size.width * 0.018} ${size.height * 0.144} ${size.width * 0.049} ${size.height * 0.205}l${size.width * 0.119}-${size.height * 0.093} ${size.width * 0.034}-${size.height * 0.026}z',
-      const Color(0xFFFBBC05)
-      ),
-      (
-      'M${size.width * 0.5} ${size.height * 0.224}c${size.width * 0.068} 0 ${size.width * 0.128} ${size.height * 0.023} ${size.width * 0.176} ${size.height * 0.068}l${size.width * 0.131}-${size.height * 0.131}C${size.width * 0.727} ${size.height * 0.087} ${size.width * 0.624} ${size.height * 0.042} ${size.width * 0.5} ${size.height * 0.042}c-${size.width * 0.179} 0-${size.width * 0.334} ${size.height * 0.098}-${size.width * 0.409} ${size.height * 0.253}l${size.width * 0.152} ${size.height * 0.119}c${size.width * 0.037}-${size.height * 0.108} ${size.width * 0.138}-${size.height * 0.189} ${size.width * 0.257}-${size.height * 0.189}z',
-      const Color(0xFFEA4335)
-      ),
-    ];
-
-    for (final (_, color) in paths) {
-      final paint = Paint()..color = color;
-      // Simplified: draw a placeholder circle with G colors
-      //_ = paint; // suppress unused
-    }
-
-    // Draw simplified Google "G" logo using arcs
-    final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = 3;
-
-    paint.color = const Color(0xFF4285F4);
-    canvas.drawArc(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      -1.05,
-      4.2,
-      false,
-      paint,
-    );
-
-    paint.color = const Color(0xFF34A853);
-    canvas.drawArc(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      0.5,
-      1.1,
-      false,
-      Paint()
-        ..color = const Color(0xFF34A853)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_) => false;
-}
-
-// Apple
-class _AppleButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return _SocialButtonBase(
-      onTap: () {
-        Navigator.pushReplacementNamed(context, '/history_list');
-      },
-      backgroundColor: isDark ? Colors.white : const Color(0xFF0F172A),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.apple,
-            color: isDark ? Colors.black : Colors.white,
-            size: 22,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'Continue with Apple',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: isDark ? Colors.black : Colors.white,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 // Facebook
 class _FacebookButton extends StatelessWidget {
@@ -457,14 +307,12 @@ class _FacebookLogoPainter extends CustomPainter {
 class _SocialButtonBase extends StatelessWidget {
   final VoidCallback onTap;
   final Color backgroundColor;
-  final Color? borderColor;
   final Widget child;
 
   const _SocialButtonBase({
     required this.onTap,
     required this.backgroundColor,
     required this.child,
-    this.borderColor,
   });
 
   @override
@@ -475,107 +323,12 @@ class _SocialButtonBase extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        child: Container(
+        child: SizedBox(
           height: 56,
           width: double.infinity,
-          decoration: borderColor != null
-              ? BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: borderColor!),
-          )
-              : null,
           child: child,
         ),
       ),
-    );
-  }
-}
-
-// ─── Email Section ─────────────────────────────────────────────────────────
-class _EmailSection extends StatelessWidget {
-  final bool isDark;
-  const _EmailSection({required this.isDark});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Divider with "or"
-        Row(
-          children: [
-            Expanded(
-              child: Divider(
-                color: isDark
-                    ? const Color(0xFF1E293B)
-                    : const Color(0xFFE2E8F0),
-                thickness: 1,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                'or',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: const Color(0xFF94A3B8),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Divider(
-                color: isDark
-                    ? const Color(0xFF1E293B)
-                    : const Color(0xFFE2E8F0),
-                thickness: 1,
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 16),
-
-        // Email button
-        Material(
-          color: kPrimary.withOpacity(isDark ? 0.2 : 0.1),
-          borderRadius: BorderRadius.circular(14),
-          child: InkWell(
-            onTap: () {
-              Navigator.pushReplacementNamed(context, '/history_list');
-            },
-            borderRadius: BorderRadius.circular(14),
-            child: Container(
-              height: 56,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: kPrimary.withOpacity(isDark ? 0.3 : 0.2),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.mail_outline_rounded,
-                    color: isDark ? kPrimary : const Color(0xFF1E293B),
-                    size: 22,
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    'Use email address',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: isDark ? kPrimary : const Color(0xFF1E293B),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
