@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 
 // ─── Constants ─────────────────────────────────────────────────────────────
 const kPrimary = Color(0xFF2BEECD);
@@ -220,22 +222,86 @@ class _HeaderText extends StatelessWidget {
 // ─── Social Buttons ────────────────────────────────────────────────────────
 
 // Facebook
-class _FacebookButton extends StatelessWidget {
+class _FacebookButton extends StatefulWidget {
+  @override
+  __FacebookButtonState createState() => __FacebookButtonState();
+}
+
+class __FacebookButtonState extends State<_FacebookButton> {
+  bool _isLoading = false;
+
+  Future<void> _signInWithFacebook(BuildContext context) async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      // Trigger the sign-in flow
+      final LoginResult loginResult = await FacebookAuth.instance.login();
+
+      if (loginResult.status == LoginStatus.success) {
+        // Create a credential from the access token
+        final OAuthCredential credential = FacebookAuthProvider.credential(
+          loginResult.accessToken!.tokenString,
+        );
+
+        // Once signed in, return the UserCredential
+        await FirebaseAuth.instance.signInWithCredential(credential);
+
+        if (context.mounted) {
+          Navigator.pushReplacementNamed(context, '/history_list');
+        }
+      } else {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Login failed: ${loginResult.message}')),
+          );
+        }
+      }
+    } on FirebaseAuthException catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Firebase error: ${e.message}')),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return _SocialButtonBase(
-      onTap: () {
-        Navigator.pushReplacementNamed(context, '/history_list');
-      },
+      onTap: _isLoading ? () {} : () => _signInWithFacebook(context),
       backgroundColor: const Color(0xFF1877F2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _FacebookLogo(),
+          if (_isLoading)
+            const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2,
+              ),
+            )
+          else
+            _FacebookLogo(),
           const SizedBox(width: 12),
-          const Text(
-            'Continue with Facebook',
-            style: TextStyle(
+          Text(
+            _isLoading ? 'Signing in...' : 'Continue with Facebook',
+            style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
               color: Colors.white,
